@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Altura · Departamentos en Tingo María</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="/" class="brand"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M2 33 17 5l5 9-10 19m7 0 8-15 8 15" stroke="currentColor" stroke-width="4" fill="none"/></svg>Altura</a>
+  <nav><button id="all" aria-pressed="true">Explorar</button><button id="favorites" aria-pressed="false"><i data-icon="heart"></i>Guardados <b id="total">0</b></button></nav>
+  <span class="city"><i data-icon="pin"></i>Tingo María, Perú</span>
+</div></header>
+<main class="wrap">
+  <div class="intro"><h1>Departamentos en venta</h1>
+    <div class="modes"><button id="grid" aria-pressed="true"><i data-icon="grid"></i>Lista</button><button id="map" aria-pressed="false"><i data-icon="map"></i>Mapa</button></div>
+  </div>
+  <form id="filters">
+    <label><i data-icon="tower"></i><select aria-label="Edificio" id="building"><option value="">Todos los edificios</option></select></label>
+    <label><i data-icon="bed"></i><select aria-label="Dormitorios" id="beds"><option value="">Dormitorios</option><option value="1">1 dormitorio</option><option value="2">2 dormitorios</option><option value="3">3 dormitorios</option><option value="4">4 dormitorios</option></select></label>
+    <label><i data-icon="tag"></i><select aria-label="Precio máximo" id="price"><option value="">Precio máximo</option><option value="200000">S/ 200,000</option><option value="250000">S/ 250,000</option><option value="350000">S/ 350,000</option><option value="450000">S/ 450,000</option></select></label>
+    <button type="button" id="clear"><i data-icon="reset"></i>Limpiar</button>
+  </form>
+  <div class="results"><span id="count" role="status">Cargando catálogo…</span>
+    <label><i data-icon="sort"></i><select aria-label="Ordenar" id="sort"><option value="">Recomendados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option><option value="area">Mayor área</option></select></label>
+  </div>
+  <section id="location" hidden aria-label="Ubicación de edificios"></section>
+  <section id="cards" aria-label="Departamentos"></section>
+  <div id="empty" hidden><h2>Sin departamentos en esta selección</h2><button class="primary" id="reset">Ver todos</button></div>
+</main>
+<footer class="wrap">Altura · Tingo María, Huánuco, Perú &nbsp; / &nbsp; Demostración académica con datos ficticios e imágenes ilustrativas.</footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Cerrar"><i data-icon="close"></i></button><div id="detail"></div></dialog>
+</body></html>

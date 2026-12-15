@@ -1,0 +1,161 @@
+{
+  "utc": "2026-12-15T19:35:00.797364+00:00",
+  "python": "3.12.16",
+  "scope": "127.0.0.1 / SQLite temporal",
+  "passed": 11,
+  "failed": [],
+  "sha256": {
+    "app.py": "52343b0b90e7bf7774aa749bf7b0db6bf79223135b1f9145e4c88e8b6008a02c",
+    "catalog.json": "e6e7ca51b6a0d0e96d4a5c103c40fe6899b7da718a4ad05fae48ded5049778be",
+    "harness.py": "b664e4dcc8aab871e19c535eb2deced105caf54348978647e02217ffc5dc5e02",
+    "specs/criterios.json": "824dfd31bc984d235e2a8ab63522833575f3746cd5c8ab14c70d52a0bb249d28",
+    "check_ui.py": "666b34e9a2b1f521c5920d7d68a578f9b765e9afd02d6ddf89332cb28d1c85ec",
+    "web/index.html": "516dfeac9d5ac85bf514be5f820643643b2c5a9f18246cade1ed0863a5e2f6e9",
+    "web/style.css": "5c748ca4cc6772d43a60857101a7e6c3544fc28fb4473a45d3bdea944153c816",
+    "web/app.js": "cd169cc175e1bb53975e6494bb915ccad42d7500b3ccfb28568b129332e6d175",
+    "web/interiores.webp": "cf5f5687bdd5c3f6d9e024fb859d2e4674f686cecb07a9cf0690519372160248"
+  },
+  "cases": {
+    "F01": {
+      "rule": "Cada departamento tiene un identificador único, edificio, número, piso válido, área, dormitorios, baños y precio positivo en PEN.",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "units": [
+          "BA-502",
+          "BA-301",
+          "TV-701",
+          "TV-402",
+          "CP-203",
+          "CP-501"
+        ]
+      }
+    },
+    "F02": {
+      "rule": "Cada edificio tiene dirección y coordenadas geográficas válidas y reúne varias unidades.",
+      "passed": true,
+      "observed": {
+        "Bosque Alto": [
+          -9.2951,
+          -76.0008
+        ],
+        "Terrazas del Valle": [
+          -9.2893,
+          -75.9962
+        ],
+        "Casa Palma": [
+          -9.3012,
+          -76.0017
+        ]
+      }
+    },
+    "F03": {
+      "rule": "Una solicitud válida se guarda una sola vez por unidad y correo. La confirmación no devuelve datos de contacto.",
+      "passed": true,
+      "observed": {
+        "http": [
+          201,
+          201
+        ],
+        "saved": 1,
+        "receipt": {
+          "ok": true
+        }
+      }
+    },
+    "F04": {
+      "rule": "La API rechaza contactos inválidos, unidades inexistentes y unidades reservadas sin guardar la solicitud.",
+      "passed": true,
+      "observed": {
+        "http": [
+          422,
+          409,
+          409
+        ],
+        "saved": 1
+      }
+    },
+    "F05": {
+      "rule": "La portada, scripts, estilos e imágenes locales están disponibles y los tipos de contenido son correctos.",
+      "passed": true,
+      "observed": {
+        "/": [
+          200,
+          "text/html",
+          2821
+        ],
+        "/app.js": [
+          200,
+          "text/javascript",
+          7891
+        ],
+        "/style.css": [
+          200,
+          "text/css",
+          5977
+        ],
+        "/interiores.webp": [
+          200,
+          "image/webp",
+          401208
+        ]
+      }
+    },
+    "S01": {
+      "rule": "El catálogo no expone contactos ni ofrece una ruta pública de lectura de solicitudes.",
+      "passed": true,
+      "observed": {
+        "GET /api/visits": 404,
+        "catalog_unchanged": true
+      }
+    },
+    "S02": {
+      "rule": "El registro exige JSON de tamaño acotado y valida su estructura.",
+      "passed": true,
+      "observed": {
+        "http": [
+          415,
+          413,
+          400,
+          400
+        ]
+      }
+    },
+    "S03": {
+      "rule": "La política de contenido limita el origen de scripts, formularios y objetos y evita la incrustación por terceros.",
+      "passed": true,
+      "observed": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; frame-src https://www.openstreetmap.org"
+      }
+    },
+    "S04": {
+      "rule": "El navegador debe respetar el tipo MIME declarado incluso en respuestas de error.",
+      "passed": true,
+      "observed": {
+        "nosniff_html_catalog_error": [
+          "nosniff",
+          "nosniff",
+          "nosniff"
+        ]
+      }
+    },
+    "S05": {
+      "rule": "Las respuestas del registro de visitas deben prohibir el almacenamiento en caché.",
+      "passed": true,
+      "observed": {
+        "cache_control_201_404": [
+          "no-store",
+          "no-store"
+        ]
+      }
+    },
+    "S06": {
+      "rule": "El servidor debe rechazar solicitudes de visita con origen web distinto al de la aplicación.",
+      "passed": true,
+      "observed": {
+        "http": 403,
+        "saved_after": 1
+      }
+    }
+  }
+}
