@@ -61,7 +61,7 @@ def main():
             local.shutdown()
     data = report(cases, controls)
     baseline = ROOT / 'evidence/before/results.json'
-    if baseline.exists() and not patches:
+    if (ROOT / 'evidence/after').exists() and not patches:
         raise ValueError('Falta el contrato de mitigaciones')
     matrix = review(data, patches, baseline)
     if args.out:

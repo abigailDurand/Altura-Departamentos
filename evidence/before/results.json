@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-15T20:11:27.704206+00:00",
+  "utc": "2026-12-15T20:13:03.532459+00:00",
   "python": "3.12.16",
   "scope": "127.0.0.1 / SQLite temporal",
   "pentest": "pendiente",
@@ -45,7 +45,7 @@
     "tests/security/contracts.py": "8e93ca69a0b0765eb1548e62e659270000a504f39765bdacd91e5eb252d3c558",
     "harness/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
     "harness/evidence_manager.py": "293b22d417e8bb780442701860fd3ddd29c301395460e1fd7bff159cd4e28c89",
-    "harness/orchestrator.py": "05c68fc5e7267dca532927dfe78b735eaa7382cb8c82b4aa9b5c66718dfc0292",
+    "harness/orchestrator.py": "e75c69e0c1a2c776bd69467cc7a42a126d3eca2cb4dee694ed71ab508042ae22",
     "harness/spec_loader.py": "5a170aa29c2418eb1632f4e1a6ad8c2443a281ddd35df17c408ba33325b6e056",
     "harness/validator.py": "e9c2b10e9d4bf1c509d2d1aa7d316516115d5e1a097fedb00bd3f50c528ecc9d",
     "specs/001-aplicacion/acceptance.json": "d20b3ee72cfc69cf1ee63562f16c3e1806b863afea434b66617888f36e0d9115",
