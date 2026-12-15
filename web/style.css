@@ -1,0 +1,100 @@
+:root{--ink:#192f29;--green:#145943;--line:#dce2de;--muted:#566861;--mint:#e0f2e8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f9f6;color:var(--ink);font:15px Arial,sans-serif}
+button,a,input,select{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button,select{background:none;border:none;padding:0}
+button,a,.city,label,.bar,nav,.modes,.intro,.results,#filters,.stats,.stats span,.badge,p{display:flex;align-items:center;gap:8px}
+button,a,select{font-size:14px;font-weight:500}
+a{color:var(--green);text-underline-offset:3px}
+button:hover,a:hover{color:#268463}
+svg,i{display:block;width:19px;height:19px;flex:none}
+.wrap{width:min(1200px,91%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar{height:76px;gap:60px}
+.brand{text-decoration:none;font: bold 32px Georgia,serif;letter-spacing:-1.7px;gap:5px}
+.brand svg{width:40px;height:40px}
+nav{gap:32px;height:100%}
+nav button{height:100%;color:var(--muted);border-block:3px solid transparent}
+nav [aria-pressed=true]{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+#total{font-size:12px;background:#edf1ed;color:var(--green);padding:3px 7px;border-radius:99px}
+.city{margin-left:auto;font-size:14px}
+.city i,label i{color:var(--green)}
+.intro,.results{justify-content:space-between}
+.intro{margin:42px 0 26px}
+h1,h2,h3{margin:0;font-weight:500}
+h1{font:normal clamp(34px,4.5vw,54px)/1.1 Georgia,serif;letter-spacing:-2px}
+.modes{padding:4px;background:#e9ede8;border-radius:12px;gap:0}
+.modes button{padding:11px 17px;border-radius:9px}
+.modes [aria-pressed=true],.primary{background:var(--green);color:white}
+#filters{gap:12px;flex-wrap:wrap}
+#filters label,input,#location select{border:1px solid var(--line);border-radius:11px;background:white;padding:0 14px;height:48px}
+#filters label{flex:1;max-width:245px}
+select{appearance:none;padding-right:24px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 5px center/5px 5px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right center/5px 5px no-repeat}
+#filters select{width:100%;height:100%}
+#clear{margin-left:10px;color:var(--green)}
+.results{margin:32px 0 17px;color:var(--muted);font-size:14px}
+.results select{color:var(--ink)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 22px}
+article{position:relative;background:white;border:1px solid #e2e6e1;border-radius:18px;box-shadow:0 3px 6px #17342605;overflow:hidden;transition:.2s}
+article:hover{box-shadow:0 6px 18px #17342612;transform:translateY(-2px)}
+.photo{width:100%;aspect-ratio:1.75;background:#e6e8da url(/interiores.webp) no-repeat;background-size:260% auto}
+.p0,.p2,.p4{background-position-x:9.5%}
+.p1,.p3,.p5{background-position-x:90.5%}
+.p0,.p1{background-position-y:.25%}
+.p2,.p3{background-position-y:50%}
+.p4,.p5{background-position-y:99.75%}
+.badge,.heart,#close{position:absolute;top:15px;background:white;border-radius:30px}
+.badge{left:15px;padding:7px 11px;font-size:12px;font-weight:bold;gap:6px}
+.badge:before{content:'';width:7px;height:7px;border-radius:100%;background:#239966}
+.held:before{background:#d18832}
+.heart,#close{right:15px;width:37px;height:37px;justify-content:center;z-index:1;box-shadow:0 1px 5px #192f2922}
+.heart[aria-pressed=true] svg{fill:#b43848;color:#b43848}
+.info{padding:19px 20px 17px}
+strong{display:block;font-size:25px;letter-spacing:-.75px;color:var(--green)}
+h2{font-size:18px;font-weight:600;letter-spacing:-.35px;margin-top:10px}
+h2 button{font:inherit;letter-spacing:inherit;text-align:left}
+h2 button:after{content:'';position:absolute;inset:0}
+p{color:var(--muted);line-height:1.5;margin:8px 0;font-size:14px}
+p svg{width:16px}
+.stats{justify-content:space-between;border-top:1px solid var(--line);padding-top:15px;margin-top:16px;flex-wrap:wrap;font-size:14px}
+.stats span{gap:6px}
+.stats svg{color:var(--green)}
+footer.wrap{padding:40px 0;font-size:13px;color:var(--muted)}
+dialog{border:none;border-radius:18px;color:inherit;max-height:92dvh;width:min(540px,95%);padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#0b241dc4}
+dialog .photo{aspect-ratio:2.3}
+dialog h2{font:30px Georgia,serif;margin:5px 0}
+dialog .info{padding:22px}
+dialog .stats{margin-bottom:16px}
+dialog a{display:inline-flex;margin:6px 0 14px}
+.primary{padding:14px 20px;border-radius:10px;justify-content:center;font-weight:bold;width:100%}
+.primary:hover{color:white;background:#103f31}
+#visit label{display:grid;gap:5px;margin:12px 0;font-size:14px}
+#visit p{font-size:13px}
+#status{font-weight:bold;color:var(--green)}
+#empty{padding:50px 0;text-align:center}
+#empty button{margin:18px auto;width:auto}
+#location{display:grid;grid-template-columns:1fr 2fr;background:white;margin-bottom:25px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#location button{width:100%;padding:18px;text-align:left;display:grid}
+#location button[aria-pressed=true]{background:var(--mint)}
+iframe{width:100%;height:320px;border:none;display:block}
+#location a{margin:12px 20px}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:30px}#filters label{max-width:none}}
+@media(max-width:760px){
+  .bar{height:65px;justify-content:space-between;gap:0}.brand{font-size:26px}.brand svg{width:31px}
+  nav{gap:14px}.city,nav i{display:none}
+  .intro{margin:24px 0 20px;flex-wrap:wrap;gap:18px}
+  h1{letter-spacing:-1px}.modes button{padding:9px 14px}
+  #filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  #filters label{padding:0 9px;height:44px;gap:4px;min-width:0}
+  #filters select{font-size:13px;min-width:0;padding-right:13px}
+  #filters label:first-child{grid-column:1/-1}
+  #clear{grid-column:2;grid-row:3;justify-self:end;margin:3px 0 0}
+  .results{margin:15px 0;gap:4px}.results,.results select{font-size:13px}
+  #location{grid-template-columns:1fr}iframe{height:240px}
+  .info{padding:15px}.stats{font-size:13px}
+}
+@media(max-width:680px){#cards{grid-template-columns:1fr}}
+dialog .photo{background-size:203% auto}
