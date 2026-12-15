@@ -49,6 +49,17 @@ class Handler(BaseHTTPRequestHandler):
     server_version = 'Altura'
     sys_version = ''
 
+    def end_headers(self):
+        self.send_header('Content-Security-Policy', (
+            "default-src 'self'; script-src 'self'; style-src 'self'; "
+            "object-src 'none'; base-uri 'none'; form-action 'self'; "
+            "frame-ancestors 'none'; frame-src https://www.openstreetmap.org"
+        ))
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def log_message(self, *args):
         pass  # No registrar contactos ni cadenas de consulta.
 
@@ -71,6 +82,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != '/api/visits':
             return self.respond(404, {'ok': False})
+        host = self.headers.get('Host')
+        allowed = {f'{name}:{self.server.server_port}' for name in ('127.0.0.1', 'localhost')}
+        if host not in allowed or self.headers.get_all('Origin') != [f'http://{host}']:
+            return self.respond(403, {'ok': False})
         if self.headers.get_content_type() != 'application/json':
             return self.respond(415, {'ok': False})
         try:

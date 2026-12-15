@@ -11,6 +11,16 @@ jobs:
       - name: Preparar navegador
         run: python3 -m pip install playwright==1.55.0
       - name: Recorrido de escritorio y móvil
+        env:
+          TMPDIR: ${{ runner.temp }}
         run: python3 check_ui.py
       - name: Verificar especificaciones
         run: python3 harness.py
+      - name: Conservar capturas de la interfaz
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: altura-catalogo
+          path: ${{ runner.temp }}/altura-*.png
+          retention-days: 7
+          if-no-files-found: error
