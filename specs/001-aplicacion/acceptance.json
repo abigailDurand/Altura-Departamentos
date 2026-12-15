@@ -1,0 +1,17 @@
+{
+  "F01": {
+    "requirement": "RF-01"
+  },
+  "F02": {
+    "requirement": "RF-02"
+  },
+  "F03": {
+    "requirement": "RF-03"
+  },
+  "F04": {
+    "requirement": "RF-04"
+  },
+  "F05": {
+    "requirement": "RF-05"
+  }
+}

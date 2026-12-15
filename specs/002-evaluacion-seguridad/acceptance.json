@@ -1,0 +1,30 @@
+{
+  "S01": {
+    "requirement": "RF-03"
+  },
+  "S02": {
+    "requirement": "RF-04"
+  },
+  "S03": {
+    "requirement": "RF-05"
+  },
+  "S04": {
+    "requirement": "RF-05"
+  },
+  "S05": {
+    "requirement": "RF-03"
+  },
+  "S06": {
+    "requirement": "RF-03"
+  },
+  "S07": {
+    "requirement": "RF-02",
+    "header": "Permissions-Policy",
+    "expected": "camera=(), microphone=(), geolocation=()"
+  },
+  "S08": {
+    "requirement": "RF-05",
+    "header": "Cross-Origin-Opener-Policy",
+    "expected": "same-origin"
+  }
+}

@@ -14,3 +14,7 @@ Una persona busca vivienda en Tingo María. El resultado comercial es una solici
 El archivo catalog.json define edificios con coordenadas WGS84 y sus unidades. Una unidad pertenece a un único edificio. GET /api/catalog entrega ese inventario. POST /api/visits recibe unit, name y email. SQLite conserva los contactos con una restricción única sobre unidad y correo normalizado. La consulta de ventas se hace desde la terminal local.
 
 Primero se fija el contrato de aceptación. Luego se implementan el catálogo y el registro, se captura el resultado inicial y se aplican correcciones en otra rama. El arnés vincula cada ID con una comprobación ejecutable. El navegador complementa las pruebas HTTP con la interacción real.
+
+## Iteración 2
+
+Se conserva el comportamiento funcional de la primera entrega. El mapa muestra edificios sin pedir la ubicación del comprador. La portada debe denegar los permisos de cámara, micrófono y geolocalización del visitante (S07) y aislar ventanas de otros orígenes (S08). Se verifican las declaraciones HTTP dentro del mismo proceso local. No se infiere explotación a partir de una cabecera ausente.

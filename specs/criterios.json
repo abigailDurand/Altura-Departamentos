@@ -9,5 +9,7 @@
   "S03": "La política de contenido limita el origen de scripts, formularios y objetos y evita la incrustación por terceros.",
   "S04": "El navegador debe respetar el tipo MIME declarado incluso en respuestas de error.",
   "S05": "Las respuestas del registro de visitas deben prohibir el almacenamiento en caché.",
-  "S06": "El servidor debe rechazar solicitudes de visita con origen web distinto al de la aplicación."
+  "S06": "El servidor debe rechazar solicitudes de visita con origen web distinto al de la aplicación.",
+  "S07": "La portada declara deshabilitados cámara, micrófono y ubicación del visitante.",
+  "S08": "La portada declara aislamiento de ventanas de otros orígenes."
 }
