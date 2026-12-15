@@ -1,0 +1,4 @@
+{
+  "MIT-01": {"finding": "H-S07", "control": "S07"},
+  "MIT-02": {"finding": "H-S08", "control": "S08"}
+}

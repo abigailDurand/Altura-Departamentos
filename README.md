@@ -32,3 +32,9 @@ El [orquestador](harness/orchestrator.py) usa funciones Python para los cuatro [
 - En el diagnóstico inicial pasan 11 de 13. El proceso devuelve 1 por S07 y S08. Es la señal de que falta aplicar las políticas explícitas. CI conserva las capturas y reportes durante siete días.
 
 La prueba de penetración formal queda pendiente. Consulta el [alcance](specs/002-evaluacion-seguridad/scope.md). Esta demo es local y solo utiliza datos ficticios.
+
+## 003 · Corrección y verificación
+
+La [especificación de mitigaciones](specs/003-mitigaciones/spec.md) relaciona los dos hallazgos iniciales con las políticas de la portada. El cambio de servidor está en [Handler.end_headers](src/app.py). El mapa usa coordenadas de los edificios y no requiere localizar al visitante.
+
+En la rama corregida pasan 13 de 13 controles. Revisa la [matriz comparativa](evidence/after/comparison.md), el [informe posterior](evidence/after/report.md) y las [observaciones y huellas](evidence/after/results.json). Para repetir el diagnóstico original usa la rama spec/segunda-evaluacion. Para repetir el cierre usa fix/politicas-altura. Conserva los directorios de evidencia y ejecuta el arnés en cada rama sin editar las pruebas.

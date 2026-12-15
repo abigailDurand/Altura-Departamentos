@@ -55,6 +55,8 @@ class Handler(BaseHTTPRequestHandler):
             "object-src 'none'; base-uri 'none'; form-action 'self'; "
             "frame-ancestors 'none'; frame-src https://www.openstreetmap.org"
         ))
+        self.send_header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Cache-Control', 'no-store')
