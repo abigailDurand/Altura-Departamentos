@@ -64,7 +64,6 @@ p svg{width:16px}
 footer.wrap{padding:40px 0;font-size:13px;color:var(--muted)}
 dialog{border:none;border-radius:18px;color:inherit;max-height:92dvh;width:min(540px,95%);padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:#0b241dc4}
-dialog .photo{aspect-ratio:2.3}
 dialog h2{font:30px Georgia,serif;margin:5px 0}
 dialog .info{padding:22px}
 dialog .stats{margin-bottom:16px}
@@ -97,4 +96,3 @@ iframe{width:100%;height:320px;border:none;display:block}
   .info{padding:15px}.stats{font-size:13px}
 }
 @media(max-width:680px){#cards{grid-template-columns:1fr}}
-dialog .photo{background-size:203% auto}
