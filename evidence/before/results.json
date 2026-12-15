@@ -1,0 +1,211 @@
+{
+  "utc": "2026-12-15T20:13:03.532459+00:00",
+  "python": "3.12.16",
+  "scope": "127.0.0.1 / SQLite temporal",
+  "pentest": "pendiente",
+  "passed": 11,
+  "failed": [
+    "S07",
+    "S08"
+  ],
+  "findings": {
+    "H-S07": {
+      "control": "S07",
+      "requirement": "RF-02",
+      "observed": {
+        "Permissions-Policy": null
+      }
+    },
+    "H-S08": {
+      "control": "S08",
+      "requirement": "RF-05",
+      "observed": {
+        "Cross-Origin-Opener-Policy": null
+      }
+    }
+  },
+  "sha256": {
+    "app.py": "fd3680e80213d88d0a329ab361276e838f1aa975b3f8f80d537e2eff304fd3a3",
+    "check_ui.py": "666b34e9a2b1f521c5920d7d68a578f9b765e9afd02d6ddf89332cb28d1c85ec",
+    "harness.py": "17ca51d1bd2bbfb7d0d32ea3d074a1ba457cfd18fb3877c01ef9679b0c341b32",
+    "specs/criterios.json": "458fd4fd96c5ef185c93b39cd1e4d3d813bc6dd29ce742648cbf801c4852b9c2",
+    "src/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "src/app.py": "898d0888f7529277a020f83dec7a1c7a915e479f87ed36a1c227e8183a22cc2c",
+    "src/web/app.js": "cd169cc175e1bb53975e6494bb915ccad42d7500b3ccfb28568b129332e6d175",
+    "src/web/index.html": "516dfeac9d5ac85bf514be5f820643643b2c5a9f18246cade1ed0863a5e2f6e9",
+    "src/web/interiores.webp": "cf5f5687bdd5c3f6d9e024fb859d2e4674f686cecb07a9cf0690519372160248",
+    "src/web/style.css": "5c748ca4cc6772d43a60857101a7e6c3544fc28fb4473a45d3bdea944153c816",
+    "src/catalog.json": "e6e7ca51b6a0d0e96d4a5c103c40fe6899b7da718a4ad05fae48ded5049778be",
+    "tests/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "tests/functional/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "tests/functional/catalog.py": "e22d034f201ea5d675209c9834041c0da0fc8614c0c7151bda799408e653da26",
+    "tests/regression/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "tests/regression/test_harness.py": "75908fbe3063ac1dc4b9e0dc9f7da3bbad3313ecfc5231d1209ee11f94375d12",
+    "tests/security/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "tests/security/contracts.py": "8e93ca69a0b0765eb1548e62e659270000a504f39765bdacd91e5eb252d3c558",
+    "harness/__init__.py": "adc53995c9ca680434e966b567524e6f706593ed458087b09200a70511c39784",
+    "harness/evidence_manager.py": "293b22d417e8bb780442701860fd3ddd29c301395460e1fd7bff159cd4e28c89",
+    "harness/orchestrator.py": "e75c69e0c1a2c776bd69467cc7a42a126d3eca2cb4dee694ed71ab508042ae22",
+    "harness/spec_loader.py": "5a170aa29c2418eb1632f4e1a6ad8c2443a281ddd35df17c408ba33325b6e056",
+    "harness/validator.py": "e9c2b10e9d4bf1c509d2d1aa7d316516115d5e1a097fedb00bd3f50c528ecc9d",
+    "specs/001-aplicacion/acceptance.json": "d20b3ee72cfc69cf1ee63562f16c3e1806b863afea434b66617888f36e0d9115",
+    "specs/002-evaluacion-seguridad/acceptance.json": "a7b903554179060b0241d91c33734db9d99bf75f8fe9c8c53d568729b43da22a"
+  },
+  "cases": {
+    "F01": {
+      "rule": "Cada departamento tiene un identificador único, edificio, número, piso válido, área, dormitorios, baños y precio positivo en PEN.",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "units": [
+          "BA-502",
+          "BA-301",
+          "TV-701",
+          "TV-402",
+          "CP-203",
+          "CP-501"
+        ]
+      }
+    },
+    "F02": {
+      "rule": "Cada edificio tiene dirección y coordenadas geográficas válidas y reúne varias unidades.",
+      "passed": true,
+      "observed": {
+        "Bosque Alto": [
+          -9.2951,
+          -76.0008
+        ],
+        "Terrazas del Valle": [
+          -9.2893,
+          -75.9962
+        ],
+        "Casa Palma": [
+          -9.3012,
+          -76.0017
+        ]
+      }
+    },
+    "F03": {
+      "rule": "Una solicitud válida se guarda una sola vez por unidad y correo. La confirmación no devuelve datos de contacto.",
+      "passed": true,
+      "observed": {
+        "http": [
+          201,
+          201
+        ],
+        "saved": 1,
+        "receipt": {
+          "ok": true
+        }
+      }
+    },
+    "F04": {
+      "rule": "La API rechaza contactos inválidos, unidades inexistentes y unidades reservadas sin guardar la solicitud.",
+      "passed": true,
+      "observed": {
+        "http": [
+          422,
+          409,
+          409
+        ],
+        "saved": 1
+      }
+    },
+    "F05": {
+      "rule": "La portada, scripts, estilos e imágenes locales están disponibles y los tipos de contenido son correctos.",
+      "passed": true,
+      "observed": {
+        "/": [
+          200,
+          "text/html",
+          2821
+        ],
+        "/app.js": [
+          200,
+          "text/javascript",
+          7891
+        ],
+        "/style.css": [
+          200,
+          "text/css",
+          5977
+        ],
+        "/interiores.webp": [
+          200,
+          "image/webp",
+          401208
+        ]
+      }
+    },
+    "S01": {
+      "rule": "El catálogo no expone contactos ni ofrece una ruta pública de lectura de solicitudes.",
+      "passed": true,
+      "observed": {
+        "GET /api/visits": 404,
+        "catalog_unchanged": true
+      }
+    },
+    "S02": {
+      "rule": "El registro exige JSON de tamaño acotado y valida su estructura.",
+      "passed": true,
+      "observed": {
+        "http": [
+          415,
+          413,
+          400,
+          400
+        ]
+      }
+    },
+    "S03": {
+      "rule": "La política de contenido limita el origen de scripts, formularios y objetos y evita la incrustación por terceros.",
+      "passed": true,
+      "observed": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; frame-src https://www.openstreetmap.org"
+      }
+    },
+    "S04": {
+      "rule": "El navegador debe respetar el tipo MIME declarado incluso en respuestas de error.",
+      "passed": true,
+      "observed": {
+        "nosniff_html_catalog_error": [
+          "nosniff",
+          "nosniff",
+          "nosniff"
+        ]
+      }
+    },
+    "S05": {
+      "rule": "Las respuestas del registro de visitas deben prohibir el almacenamiento en caché.",
+      "passed": true,
+      "observed": {
+        "cache_control_201_404": [
+          "no-store",
+          "no-store"
+        ]
+      }
+    },
+    "S06": {
+      "rule": "El servidor debe rechazar solicitudes de visita con origen web distinto al de la aplicación.",
+      "passed": true,
+      "observed": {
+        "http": 403,
+        "saved_after": 1
+      }
+    },
+    "S07": {
+      "rule": "La portada declara deshabilitados cámara, micrófono y ubicación del visitante.",
+      "passed": false,
+      "observed": {
+        "Permissions-Policy": null
+      }
+    },
+    "S08": {
+      "rule": "La portada declara aislamiento de ventanas de otros orígenes.",
+      "passed": false,
+      "observed": {
+        "Cross-Origin-Opener-Policy": null
+      }
+    }
+  }
+}

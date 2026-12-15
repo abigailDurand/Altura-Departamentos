@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 .codex/
 generated_images/
+run-evidence/

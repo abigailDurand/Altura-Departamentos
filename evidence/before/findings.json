@@ -1,0 +1,16 @@
+{
+  "H-S07": {
+    "control": "S07",
+    "requirement": "RF-02",
+    "observed": {
+      "Permissions-Policy": null
+    }
+  },
+  "H-S08": {
+    "control": "S08",
+    "requirement": "RF-05",
+    "observed": {
+      "Cross-Origin-Opener-Policy": null
+    }
+  }
+}

@@ -14,13 +14,17 @@ jobs:
         env:
           TMPDIR: ${{ runner.temp }}
         run: python3 check_ui.py
+      - name: Comprobar el arnés
+        run: python3 -m unittest discover
       - name: Verificar especificaciones
-        run: python3 harness.py
-      - name: Conservar capturas de la interfaz
+        run: python3 harness.py --out run-evidence
+      - name: Conservar evidencias y capturas
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: altura-catalogo
-          path: ${{ runner.temp }}/altura-*.png
+          path: |
+            ${{ runner.temp }}/altura-*.png
+            run-evidence/
           retention-days: 7
           if-no-files-found: error
